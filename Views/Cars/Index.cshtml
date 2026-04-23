@@ -1,0 +1,82 @@
+﻿@using cars_dotnet_frontend.Models.Cars
+@model List<CarViewModel>
+@{
+    var columnas = new[]
+    {
+        new { Header = "Marca", Field = "Marca" },
+        new { Header = "Modelo", Field = "Modelo" },
+        new { Header = "Año", Field = "Anio" },
+        new { Header = "Tipo", Field = "Tipo" },
+        new { Header = "Asientos", Field = "CantidadAsientos" },
+        new { Header = "Color", Field = "Color" },
+        new { Header = "Precio", Field = "Precio" }
+    };
+}
+
+<h1 class="title">Autos</h1>
+
+<form method="get" class="box">
+
+    <div class="columns">
+
+        <div class="column">
+            <input class="input" name="marca" placeholder="Marca" />
+        </div>
+
+        <div class="column">
+            <input class="input" name="modelo" placeholder="Modelo" />
+        </div>
+
+        <div class="column">
+            <input class="input" name="anio" type="number" placeholder="Año" />
+        </div>
+
+        <div class="column">
+            <input class="input" name="tipo" placeholder="Tipo" />
+        </div>
+
+        <div class="column is-narrow">
+            <button class="button is-primary">Filtrar</button>
+        </div>
+
+    </div>
+
+</form>
+
+<a class="button is-primary" onclick="CarsPage.create()">Nuevo</a>
+
+<table class="table is-fullwidth is-striped">
+    <thead>
+        <tr>
+            @foreach (var col in columnas)
+            {
+                <th>@col.Header</th>
+            }
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var car in Model)
+        {
+            <tr>
+                @foreach (var col in columnas)
+                {
+                    <td>
+                        @car.GetType().GetProperty(col.Field)?.GetValue(car, null)
+                    </td>
+                }
+
+                <td>
+                    <a class="button is-small is-info" onclick="CarsPage.edit(@car.Id)">Editar</a>
+                    <a class="button is-small is-danger" onclick="CarsPage.delete(@car.Id)">
+                        Eliminar
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>
+<script src="~/js/cars/cars.js"></script>
+
